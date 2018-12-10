@@ -49,11 +49,27 @@ You can use the following functions of module `FSharpIDD.Plots.Polyline` to defi
 * `setLineCap: lineCap:CapType -> polyline:Plot -> Plot`
 * `setLineJoin: lineJoin:LineJoin -> polyline:Plot -> Plot`
 
+#### Example
+
+```F#
+let curve2 = 
+    createPolyline Xseries Yseries2        
+    |> setName "Curve 2"
+    |> setStrokeColour Colour.Green
+    |> setThickness 10.0  
+```
+
 There is also an option to set several of the appearance options with a single `setOptions: options:Options -> polyline:Plot -> Plot` call.
 
 The convenience of the method is that you can define several but not necessary all options during `Option` value creation.
 
+#### Example
+
 ```F#
 let options = Options(Name = "Curve 1", Thickness = 30.0, LineCap=LineCap.Round)
+let curve1 =
+    createPolyline Xseries Yseries1
+    |> setOptions options 
 ```
+
 
