@@ -1,6 +1,6 @@
 ## Installation
 
-You can use the library by adding NuGet package (not published yet) into your .NET project.
+You can install the library by adding [NuGet package](https://www.nuget.org/packages/FSharpIDD/) into your .NET project.
 
 ## Usage
 
