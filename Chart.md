@@ -1,0 +1,73 @@
+A chart is an entity that corresponds to [Chart in IDD](predictionmachines/InteractiveDataDisplay/wiki/Chart).
+
+It is also a basic block that can be transformed into HTML code for embedding.
+
+You can [create a chart](#chart-creation), [add some plots](#adding-plots) to it ,[tune the general appearance](#configuring-style) of it and then [get HTML code](#generating-html) that produces the chart with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
+
+## Chart creation
+
+The chart can be created as follows
+
+```F#
+open FSharpIDD
+let chart = Chart.Empty
+```
+
+## Adding plots
+
+The chart can contain plots (e.g. [polyline](Polyline))
+
+There are functions to add the plots to the chart
+* `Chart.addPolyline: polyline:Plots.Polyline.Plot -> whereToAdd:Chart -> Chart`
+
+Example
+```F#
+let chart =
+   Chart.Empty
+   |> Chart.addPolyline curve1
+   |> Chart.addPolyline curve2
+   |> Chart.addPolyline curve3
+```
+
+## Configuring style
+
+The chart have the following visual properties that can be configured
+* Title - text that is placed above the plotting area and identifes the chart in general.
+* X label - text that is placed below the X axis. Usually specifies X axis including the axis units.
+* Y label - text that is placed to the left of the Y axis. Usually specifies Y axis including the axis units.
+* Size (in pixels)
+
+These properties can be configured with the corresponding functions of `FSharpIDD.Chart` module:
+* `setTitle: title:string -> chart:Chart -> Chart`
+* `setXlabel: label:string -> chart:Chart -> Chart`
+* `setYlabel: label:string -> chart:Chart -> Chart`
+* `setSize: widthPixels:int -> heightPixels:int -> chart:Chart -> Chart`
+
+#### Example
+
+```F#
+Chart.Empty
+    |> Chart.setTitle "Parameter evolution"
+    |> Chart.setSize 600 300
+    |> Chart.setXlabel "iteration"
+    |> Chart.setYlabel "Parameter value"
+```
+
+## Generating HTML
+
+A [chart](Chart) can be transformed into HTML chunk that you can embed somewhere in your HTML page.
+To get the embeddable HTML chunk use `Chart.toHTML: chart -> string` function.
+
+After injection into your page generated HTML is not a chart yet. It is just a set of DIVs that can be transformed into the chart.
+To do it you need to load the [Interactive Data Display JavaScript (IDD) library](https://github.com/predictionmachines/InteractiveDataDisplay) in some way. It can be `<script src=... />` references, RequireJS module import, WebPack or any other approach depending on your needs.
+Anything that makes `InteractiveDataDisplay` JavaScript variable available will work.
+
+An example of IDD library loading can be seen in the code repository: Demo.Net project, template.html file.
+
+After the IDD is loaded you need to call the following code
+
+```JS
+  $(".fsharp-idd").each(function(index) {
+       InteractiveDataDisplay.asPlot($(this));
+  })
+```
