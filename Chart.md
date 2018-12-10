@@ -32,9 +32,9 @@ let chart =
 ## Configuring style
 
 The chart have the following visual properties that can be configured
-* Title - text that is placed above the plotting area and identifes the chart in general.
-* X label - text that is placed below the X axis. Usually specifies X axis including the axis units.
-* Y label - text that is placed to the left of the Y axis. Usually specifies Y axis including the axis units.
+* Title - text that is placed above the plotting area and identifies the chart in general.
+* X label - text that is placed below the X axis. Usually specifies X axis meaning including the axis units.
+* Y label - text that is placed to the left of the Y axis. Usually specifies Y axis  meaning including the axis units.
 * Size (in pixels)
 
 These properties can be configured with the corresponding functions of `FSharpIDD.Chart` module:
