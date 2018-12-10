@@ -71,3 +71,9 @@ After the IDD is loaded you need to call the following code
        InteractiveDataDisplay.asPlot($(this));
   })
 ```
+
+
+
+This code finds all of the chart DIVs in the page and transforms them into the real IDD charts.
+
+That's it! You have charts on your page.
