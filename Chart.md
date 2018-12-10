@@ -1,4 +1,4 @@
-A chart is an entity that corresponds to [Chart in IDD](predictionmachines/InteractiveDataDisplay/wiki/Chart).
+A chart is an entity that corresponds to [Chart in IDD](/predictionmachines/InteractiveDataDisplay/wiki/Chart).
 
 It is also a basic block that can be transformed into HTML code for embedding.
 
