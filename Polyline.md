@@ -2,7 +2,7 @@ Polyline is one of the plot types that can be added to the [chart](Chart).
 
 ## Polyline creation
 
-To create a polyline you need two series: `Xcoords:float seq` and `Ycoords: float seq` which define the points that form the polyline.
+To create a polyline you need two series: `Xcoords: float seq` and `Ycoords: float seq` which define the points that form the polyline.
 
 ```F#
 let polyline = createPolyline Xcoords Ycoords
@@ -16,27 +16,27 @@ You can also create it by explicitly filling up all record fields:
 
 ```F#
 {
-            /// Specifies how to annotate the polyline in the legend. Null means that name is not set
-            Name: string
-            /// Series of X coords of the points that form the polyline
-            X: DataSeries
-            /// Series of Y coords of the points that form the polyline
-            Y: DataSeries
-            /// The fill colour of the polyline
-            Colour: Colour.Colour
-            /// The line thickness of the polyline in pixels
-            Thickness: float
-            /// The cap (shape of ending) of the line
-            LineCap: LineCap
-            /// The shape of joins of polyline's strait segments
-            LineJoin: LineJoin
-            }
+		/// Specifies how to annotate the polyline in the legend. Null means that name is not set
+		Name: string
+		/// Series of X coords of the points that form the polyline
+		X: DataSeries
+		/// Series of Y coords of the points that form the polyline
+		Y: DataSeries
+		/// The fill colour of the polyline
+		Colour: Colour.Colour
+		/// The line thickness of the polyline in pixels
+		Thickness: float
+		/// The cap (shape of ending) of the line
+		LineCap: LineCap
+		/// The shape of joins of polyline's strait segments
+		LineJoin: LineJoin
+}
 ```
 
 ## Configuring polyline style
 
 The polyline has five appearance options that can be configured:
-* Name (as it seen in legend)
+* Name (as it's seen in a legend)
 * Stroke colour
 * Line thickness (in pixels)
 * Line cap
