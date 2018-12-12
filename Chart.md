@@ -2,7 +2,7 @@ A chart is an entity that corresponds to [Chart in IDD](/predictionmachines/Inte
 
 It is also a basic block that can be transformed into HTML code for embedding.
 
-You can [create a chart](#chart-creation), [add some plots](#adding-plots) to it ,[tune the general appearance](#configuring-style) of it and then [get HTML code](#generating-html) that produces the chart with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
+You can [create a chart](#chart-creation), [add some plots](#adding-plots) to it, [tune the general appearance](#configuring-style) of it and then [get HTML code](#generating-html) that produces the chart with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
 
 ## Chart creation
 
