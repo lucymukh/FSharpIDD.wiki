@@ -13,6 +13,8 @@ open FSharpIDD
 let chart = Chart.Empty
 ```
 
+The empty chart contains numeric X and Y axes, grid lines and has interactive navigation enabled by default.
+
 ## Adding plots
 
 The chart can contain plots (e.g. [polyline](Polyline), [markers](Markers))
@@ -55,7 +57,7 @@ Chart.Empty
     |> Chart.setYlabel "Parameter value"
 ```
 
-### Tuning grid lines, axes and legend visibility. Disabling interactive navigation
+### Tuning grid lines, axes and legend visibility. Disabling interactive navigation.
 
 By default `Chart.Empty` contains numeric X and Y axes, grid lines and navigation enabled.
 You can alter any of these.
@@ -66,6 +68,8 @@ With `setXaxis: axisMode:Axis -> chart:Chart` and `setYaxis: axisMode:Axis -> ch
 
 You can set the legend visibility to either `Visible`, `Hidden` or `Automatic` with `setLegendEnabled: LegendVisibility -> Chart`.
 Automatic visibility (which is default) means that the legend is only visible if any of the plots contain the name.
+
+By default the chart is interactive (e.g. it can be zoomed, panned with mouse or touche gestures). The interactivity can be disabled by passing `false` to `setNavigationEnabled: bool -> Chart` function.
 
 ## Generating HTML
 
