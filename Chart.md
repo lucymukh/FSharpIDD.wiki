@@ -15,7 +15,7 @@ let chart = Chart.Empty
 
 ## Adding plots
 
-The chart can contain plots (e.g. [polyline](Polyline))
+The chart can contain plots (e.g. [polyline](Polyline), [markers](Markers))
 
 There are functions to add the plots to the chart
 * `Chart.addPolyline: polyline:Plots.Polyline.Plot -> whereToAdd:Chart -> Chart`
@@ -27,6 +27,18 @@ let chart =
    |> Chart.addPolyline curve1
    |> Chart.addPolyline curve2
    |> Chart.addPolyline curve3
+```
+
+
+* `Chart.addMarkers: markers:Plots.Markers.Plot -> whereToAdd:Chart -> Chart`
+
+Example
+```F#
+let chart =
+   Chart.Empty
+   |> Chart.addMarkers markersPlot1
+   |> Chart.addMarkers markersPlot2
+   |> Chart.addMarkers markersPlot3
 ```
 
 ## Configuring style
