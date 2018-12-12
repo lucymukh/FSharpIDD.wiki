@@ -19,35 +19,25 @@ The chart can contain plots (e.g. [polyline](Polyline), [markers](Markers))
 
 There are functions to add the plots to the chart
 * `Chart.addPolyline: polyline:Plots.Polyline.Plot -> whereToAdd:Chart -> Chart`
-
-Example
-```F#
-let chart =
-   Chart.Empty
-   |> Chart.addPolyline curve1
-   |> Chart.addPolyline curve2
-   |> Chart.addPolyline curve3
-```
-
-
 * `Chart.addMarkers: markers:Plots.Markers.Plot -> whereToAdd:Chart -> Chart`
 
 Example
 ```F#
 let chart =
    Chart.Empty
+   |> Chart.addPolyline curve1
    |> Chart.addMarkers markersPlot1
-   |> Chart.addMarkers markersPlot2
-   |> Chart.addMarkers markersPlot3
 ```
 
 ## Configuring style
+
+### Adding title and labels. Specifying chart size
 
 The chart have the following visual properties that can be configured
 * Title - text that is placed above the plotting area and identifies the chart in general.
 * X label - text that is placed below the X axis. Usually specifies X axis meaning including the axis units.
 * Y label - text that is placed to the left of the Y axis. Usually specifies Y axis  meaning including the axis units.
-* Size (in pixels)
+* Size (in pixels) - the total size if the chart
 
 These properties can be configured with the corresponding functions of `FSharpIDD.Chart` module:
 * `setTitle: title:string -> chart:Chart -> Chart`
@@ -64,6 +54,18 @@ Chart.Empty
     |> Chart.setXlabel "iteration"
     |> Chart.setYlabel "Parameter value"
 ```
+
+### Tuning grid lines, axes and legend visibility. Disabling interactive navigation
+
+By default `Chart.Empty` contains numeric X and Y axes, grid lines and navigation enabled.
+You can alter any of these.
+
+`setGridLines: gridLines:GridLines -> chart:Chart` can override the grid lines appearance.
+
+With `setXaxis: axisMode:Axis -> chart:Chart` and `setYaxis: axisMode:Axis -> chart:Chart` you can hide X and Y axis respectively by passing `Axis.Hidden` value as axisMode
+
+You can set the legend visibility to either `Visible`, `Hidden` or `Automatic` with `setLegendEnabled: LegendVisibility -> Chart`.
+Automatic visibility (which is default) means that the legend is only visible if any of the plots contain the name.
 
 ## Generating HTML
 
