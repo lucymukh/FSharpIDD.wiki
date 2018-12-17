@@ -17,11 +17,12 @@ The empty chart contains numeric X and Y axes, grid lines and has interactive na
 
 ## Adding plots
 
-The chart can contain plots (e.g. [polyline](Polyline), [markers](Markers))
+The chart can contain plots (e.g. [polyline](Polyline), [markers](Markers), [bars](Bars))
 
 There are functions to add the plots to the chart
 * `Chart.addPolyline: polyline:Plots.Polyline.Plot -> whereToAdd:Chart -> Chart`
 * `Chart.addMarkers: markers:Plots.Markers.Plot -> whereToAdd:Chart -> Chart`
+* `Chart.addBars: bars:Plots.Bars.Plot -> whereToAdd:Chart -> Chart`
 
 Example
 ```F#
@@ -29,6 +30,7 @@ let chart =
    Chart.Empty
    |> Chart.addPolyline curve1
    |> Chart.addMarkers markersPlot1
+   |> Chart.addBars barsPlot1
 ```
 
 ## Configuring style
