@@ -61,7 +61,7 @@ let curve2 =
 
 There is also an option to set several of the appearance options with a single `setOptions: options:Options -> polyline:Plot -> Plot` call.
 
-The convenience of the method is that you can define several but not necessary all options during `Option` value creation.
+The convenience of the method is that you can define several but not necessary all options during `Options` value creation.
 
 #### Example
 

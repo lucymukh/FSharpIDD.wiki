@@ -61,9 +61,9 @@ let markers1 =
     |> setBorderColour Colour.Blue
 ```
 
-There is also an option to set several appearance options with a single `setOptions: options:Options -> markers:Plot -> Plot` call.
+There is also an option to set several appearance characteristics with a single `setOptions: options:Options -> markers:Plot -> Plot` call.
 
-The convenience of the method is that you can define several (but not necessarily all) options during `Option` value creation.
+The convenience of the method is that you can define several (but not necessarily all) options during `Options` value creation.
 
 #### Example
 
