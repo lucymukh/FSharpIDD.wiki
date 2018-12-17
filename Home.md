@@ -4,6 +4,6 @@ You can install the library by adding [NuGet package](https://www.nuget.org/pack
 
 ## Usage
 
-You can create several plots (e.g. [polyline](Polyline), [markers](Markers)) conveniently in F# and combine them into a [chart](Chart).
+You can create several plots (e.g. [polyline](Polyline), [markers](Markers), [bars](Bars), [histogram](Histogram)) conveniently in F# and combine them into a [chart](Chart).
 
 Then you can [transform this chart into HTML](Chart#generating-html) and embed it into your HTML page.
