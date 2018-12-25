@@ -69,4 +69,4 @@ let heatmapPlot =
 #### Note
 
 If number of values in arrays of coordinates are equal to corresponding dimensions of data array then heatmap is rendered in a gradient mode. It means that each cell of the grid has four colors defined in the corners of the cell and color within the cell is interpolated.
-If number of coordinate values are greater by one than dimensions of data then heatmap is rendered in a matrix, or bitmap, mode, when a cell(i,j) is built so that each point(x<sub>i</sub>,y<sub>j</sub>) is in the middle of that cell which color is defined by f_ij.
+If number of coordinate values are greater by one than dimensions of data then heatmap is rendered in a matrix, or bitmap, mode, when a cell(i,j) is built so that each point(x<sub>i</sub>,y<sub>j</sub>) is in the middle of that cell which color is defined by f<sub>ij</sub>.
