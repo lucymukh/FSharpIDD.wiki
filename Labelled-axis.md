@@ -20,7 +20,7 @@ Create a labelled axis is convenient using a helper function:
 createLabelledAxis ticks labels
 ```
 
-#### Create a labelled axis
+#### Create a tilted labelled axis
 
 Labels on an axis can be tilted.
 In this case another helper function can be used:
