@@ -1,8 +1,8 @@
 Labelled axis shows fixed number of predefined ticks and labels given with initialization as arrays.
 
 It can be in one of two modes:
-•	if number of ticks is equal to number of labels (or ticks array is not defined) than each label has a corresponding tick;
-•	if number of ticks is one more than number of labels than each label corresponds to an interval and is placed between two neighboring ticks.
+* if number of ticks is equal to number of labels (or ticks array is not defined) than each label has a corresponding tick;
+* if number of ticks is one more than number of labels than each label corresponds to an interval and is placed between two neighboring ticks.
 
 
 #### Note
