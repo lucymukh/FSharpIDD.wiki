@@ -11,6 +11,7 @@ To make labels correspond to intervals the number of ticks should be one more th
 
 If ticks are not defined they are considered to be sequential indexes.
 
+#### Create a labelled axis
 
 Labelled axis is union case of type `FSharpIDD.Chart.Axis` and is of a record type LabelledAxisRecord.
 Create a labelled axis is convenient using a helper function:
@@ -19,11 +20,10 @@ Create a labelled axis is convenient using a helper function:
 createLabelledAxis ticks labels
 ```
 
-#### Note
+#### Create a labelled axis
 
-Labels can be tilted by passing a value to the Angle parameter.
-
-To create a labelled axis with a tilted labels:
+Labels on an axis can be tilted.
+In this case another helper function can be used:
 
 ```F#
 createTiltedLabelledAxis ticks labels angle
