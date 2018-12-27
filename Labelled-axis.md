@@ -1,26 +1,31 @@
-Labelled axis shows fixed number of predefined ticks and labels given with initialization as arrays.
+Labelled axis is an axis with manually assigned text labels in a specified places.
 
 It can be in one of two modes:
-* if number of ticks is equal to number of labels (or ticks array is not defined) than each label has a corresponding tick;
-* if number of ticks is one more than number of labels than each label corresponds to an interval and is placed between two neighboring ticks.
+* each label corresponds to a tick;
+* each label corresponds to an interval between ticks and is placed between two neighboring ticks.
 
+To have labels in the first mode the number of ticks should equal the number of labels.
+To make labels correspond to intervals the number of ticks should be one more than number of labels. 
 
 #### Note
 
-Ticks are values in plot coordinates, if not defined they are considered to be sequential indexes.
-Labels can be tilted by passing a value to the Angle parameter.
+If ticks are not defined they are considered to be sequential indexes.
 
 
 Labelled axis is union case of type `FSharpIDD.Chart.Axis` and is of a record type LabelledAxisRecord.
-To create a labelled axis there is a useful helper function:
+Create a labelled axis is convenient using a helper function:
 
 ```F#
-createTiltedLabelledAxis ticks labels angle
+createLabelledAxis ticks labels
 ```
+
+#### Note
+
+Labels can be tilted by passing a value to the Angle parameter.
 
 To create a labelled axis with a tilted labels:
 
 ```F#
-createLabelledAxis ticks labels
+createTiltedLabelledAxis ticks labels angle
 ```
 
