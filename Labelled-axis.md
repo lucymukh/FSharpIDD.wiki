@@ -10,6 +10,7 @@ Ticks are values in plot coordinates, if not defined they are considered to be s
 
 Labels can be tilted by passing a value to the Angle parameter.
 
+
 Labelled axis is union case of type `FSharpIDD.Chart.Axis` and is of a record type LabelledAxisRecord.
 To create a labelled axis there is a useful helper function:
 
