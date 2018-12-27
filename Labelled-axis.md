@@ -29,3 +29,6 @@ In this case another helper function can be used:
 createTiltedLabelledAxis ticks labels angle
 ```
 
+#### Note
+
+By now only labels that correspond to intervals can be tilted.
