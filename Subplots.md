@@ -2,11 +2,12 @@ Subplots are an entity that corresponds to [Subplots in IDD](/predictionmachines
 
 It is also a block that can be transformed into HTML code for embedding.
 
-You can [create Subplots](#subplots-creation), [add and remove plots](#subplots-adding) from the Subplots, [manage other settings](#subplots-configuring) of it and then [get HTML code](#generating-html) that produces the Subplots with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
+You can [create Subplots](#Create Subplots), [add and remove plots](#subplots-adding) from the Subplots, [manage other settings](#subplots-configuring) of it and then [get HTML code](#generating-html) that produces the Subplots with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
 
 
+## Create Subplots
 
-Subplots structure is a number of plots which are arranged in a rectangular grid.
+Subplots structure is in fact a number of plots which are arranged in a rectangular grid.
 It can be created as follows
 
 ```F#
@@ -24,7 +25,8 @@ let cols = 2
 let subplots = Subplots.createSubplots rows cols (fun r c -> Some sample_chart)
 ```
 
-In this case all of the plots are the same. But one can assemble different plots and place them differently in the grid.
+In this case all of the plots are the same.
+One can assemble different plots and place them differently in the grid.
 First way to do this - in the initializer function
 
 ```F#
@@ -42,7 +44,7 @@ let initializer row column =
 let subplots = Subplots.createSubplots 2 2 initializer
 ```
 
-Second way to manage the positioning in the grid is by the setSubplot function
+Second way - by the setSubplot function
 
 ```F#
 subplots
@@ -50,26 +52,34 @@ subplots
 |> Subplots.setSubplot 1 0 sample_chart3
 ```
 
-All of the plots in the Subplots structure have the same size. It can be set (in pixels) by
+All of the plots in the Subplots structure have the same size. The size can be set (in pixels) by
 
 ```F#
 subplots |> Subplots.setSubplotSize 350 150
 ```
 
-All of the plots can have its own legend inside their slot in the grid. Besides, Subplots have an slot for an external legend for one of the plots. It can be placed to the either side of the grid
+All of the plots can have their own legend inside a slot in the grid. Besides, Subplots have a slot for an external legend for one of the plots. It can be placed to the either side of the grid
 
 ```F#
 subplots |> Subplots.setExternalLegend Right 0 0
 ```
 
-Margins between the subplots in a grid can be also set (value in pixels). This value also defines the space between the external legend and grid
+Margins between the subplots in a grid can be also set (value in pixels). This value also defines the space between the grid and external legend
 
 ```F#
 subplots |> Subplots.setMargins 30
 ```
 
-Although any legend in Subplots (either external or within the grid cell) reflects plots of only one subplot, it can be used for enabling/disabling visibility on plots with the same name in all of the subplots
+Although any legend in Subplots (either external or within the grid cell) reflects plots of only one subplot, it can be used for enabling/disabling visibility of plots with the same name in all of the subplots
 
 ```F#
 subplots |> Subplots.setCommonVisibility true
+```
+
+Each subplot has independent navigation by default. However horizontal and vertical axes of all plots in the Subplots structure can be binded
+
+ ```F#
+subplots
+|> Subplots.setSyncHorizontalAxes true
+|> Subplots.setSyncVerticalAxes true
 ```
