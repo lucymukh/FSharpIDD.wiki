@@ -1,8 +1,8 @@
 Subplots is a rectangular grid of charts, which has:
 * [common title](#Common-title)
 * [axes sharing](#Axis-sharing)
-* [plots common visibility](#Common visibility)
-* [common legend](#External legend)
+* [plots common visibility](#Common-visibility)
+* [common legend](#External-legend)
 * [styling properies](#Subplot-size)
 
 It is also a block that can be transformed into HTML code for embedding.
