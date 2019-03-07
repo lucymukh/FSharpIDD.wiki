@@ -1,8 +1,13 @@
-Subplots are an entity that corresponds to [Subplots in IDD](/predictionmachines/InteractiveDataDisplay/wiki/Subplots).
+Subplots is a rectangular grid of charts, which has:
+* [common title](#Common-title)
+* [axes sharing](#Axis-sharing)
+* [plots common visibility](#Common visibility)
+* [common legend](#External legend)
+* [styling properies](#Subplot-size)
 
 It is also a block that can be transformed into HTML code for embedding.
 
-You can [create Subplots](#create-subplots), add and remove charts from the Subplots, [manage other settings](#Subplots-settings) of it and then [get HTML code](#generating-html) that produces the Subplots with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
+You can [create Subplots](#create-subplots), [add and remove charts](#add-and-remove-subplot) from the Subplots, [manage other settings](#Subplots-settings) of it and then [get HTML code](#generating-html) that produces the Subplots with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
 
 
 ### Create Subplots
@@ -28,8 +33,7 @@ let subplots = Subplots.createSubplots rows cols (fun r c -> Some sample_chart)
 
 In this case all of the charts are the same.
 
-One can assemble different charts and place them differently in the grid.
-First way to do this - in the initializer function
+One can assemble different charts and place them differently in the grid. One way to do this is in the initializer function
 
 ```F#
 let initializer row column =
@@ -38,29 +42,33 @@ let initializer row column =
 	| 0,1 -> 
 		Some {
 			sample_chart1 with
-				IsLegendEnabled = LegendVisibility.Visible
-				Title = "Upper-right chart"
+				IsLegendEnabled = LegendVisibility.Visible  // chart legend
+				Title = "Upper-right chart"  // chart title
 		}
 	| 1,0 -> Some sample_chart2
 	| _ -> None
 let subplots = Subplots.createSubplots 2 2 initializer
 ```
 
-Second way - by the setSubplot function, specifying row and column of the slot where the chart should be placed
+### Add and remove subplot
+You can add and remove charts from the Subplots by the setSubplot function, specifying the row and column of the slot that is referenced
 
 ```F#
 subplots
 |> Subplots.setSubplot 0 1 None
 |> Subplots.setSubplot 1 0 sample_chart3
 ```
+### Axis sharing
 
-### Subplots settings
-
-All of the charts in the Subplots structure have the same size. The size can be set (in pixels) by
+Each subplot has independent navigation by default. However horizontal and vertical axes of all charts in the Subplots structure can be binded
 
 ```F#
-subplots |> Subplots.setSubplotSize 350 150
+subplots
+|> Subplots.setSyncHorizontalAxes true
+|> Subplots.setSyncVerticalAxes true
 ```
+
+### External legend
 
 All of the charts can have their own legend inside a slot in the grid. Besides, Subplots have a slot for an external legend for one of the charts. It can be placed to the either side of the grid
 
@@ -68,11 +76,7 @@ All of the charts can have their own legend inside a slot in the grid. Besides, 
 subplots |> Subplots.setExternalLegend Right 0 0
 ```
 
-Margins between the subplots in a grid can be also set (value in pixels). This value also defines the space between the grid and external legend
-
-```F#
-subplots |> Subplots.setMargins 30
-```
+### Common visibility
 
 Although any legend in Subplots (either external or within the grid cell) reflects plots of only one subplot, it can be used for enabling/disabling visibility of plots with the same name in all of the subplots
 
@@ -80,13 +84,32 @@ Although any legend in Subplots (either external or within the grid cell) reflec
 subplots |> Subplots.setCommonVisibility true
 ```
 
-Each subplot has independent navigation by default. However horizontal and vertical axes of all charts in the Subplots structure can be binded
+## Subplots settings
 
- ```F#
-subplots
-|> Subplots.setSyncHorizontalAxes true
-|> Subplots.setSyncVerticalAxes true
+### Common title
+
+Both Subplots and each chart can have their own titles. To set a common title
+
+```F#
+Subplots.setTitle "Common subplots name" subplots
 ```
+
+### Subplot size
+
+All of the charts in the Subplots structure have the same size. The size can be set (in pixels) by
+
+```F#
+subplots |> Subplots.setSubplotSize 350 150
+```
+
+### Margins
+
+Margins between the subplots in a grid can be also set (value in pixels). This value also defines the space between the grid and external legend
+
+```F#
+subplots |> Subplots.setMargins 30
+```
+
 
 ## Generating HTML
 
@@ -106,7 +129,5 @@ After the IDD is loaded you need to call the following code
        InteractiveDataDisplay.asSubPlots($(this));
   })
 ```
-
-
 
 This code finds all of the Subplots DIVs on the page and transforms them into the real IDD charts.
