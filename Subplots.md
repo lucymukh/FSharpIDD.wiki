@@ -2,10 +2,10 @@ Subplots are an entity that corresponds to [Subplots in IDD](/predictionmachines
 
 It is also a block that can be transformed into HTML code for embedding.
 
-You can [create Subplots](#Create Subplots), [add and remove plots](#subplots-adding) from the Subplots, [manage other settings](#subplots-configuring) of it and then [get HTML code](#generating-html) that produces the Subplots with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
+You can [create Subplots](#create-subplots), [add and remove plots](#subplots-adding) from the Subplots, [manage other settings](#subplots-configuring) of it and then [get HTML code](#generating-html) that produces the Subplots with [Interactive Data Display](https://github.com/predictionmachines/InteractiveDataDisplay)
 
 
-## Create Subplots
+### Create Subplots
 
 Subplots structure is in fact a number of plots which are arranged in a rectangular grid.
 It can be created as follows
