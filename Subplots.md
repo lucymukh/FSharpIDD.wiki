@@ -87,3 +87,26 @@ subplots
 |> Subplots.setSyncHorizontalAxes true
 |> Subplots.setSyncVerticalAxes true
 ```
+
+## Generating HTML
+
+[Subplots](Subplots) can be transformed into HTML chunk that you can embed somewhere in your HTML page.
+To get the embeddable HTML chunk use `Subplots.toHTML: Subplots -> string` function.
+
+After injection into your page generated HTML is not Subplots yet. It is just a set of DIVs that can be transformed into Subplots.
+To do so you need to load the [Interactive Data Display JavaScript (IDD) library](https://github.com/predictionmachines/InteractiveDataDisplay) in some way. It can be `<script src=... />` references, RequireJS module import, WebPack or any other approach depending on your needs.
+Anything that makes `InteractiveDataDisplay` JavaScript variable available will work.
+
+An example of IDD library loading can be seen in the code repository: Demo.Net project, template.html file.
+
+After the IDD is loaded you need to call the following code
+
+```JS
+  $("div.idd-subplots").each(function(index) {
+       InteractiveDataDisplay.asSubPlots($(this));
+  })
+```
+
+
+
+This code finds all of the Subplots DIVs on the page and transforms them into the real IDD charts.

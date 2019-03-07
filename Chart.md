@@ -89,13 +89,13 @@ An example of IDD library loading can be seen in the code repository: Demo.Net p
 After the IDD is loaded you need to call the following code
 
 ```JS
-  $(".fsharp-idd").each(function(index) {
+  $("div.fsharp-idd").each(function(index) {
        InteractiveDataDisplay.asPlot($(this));
   })
 ```
 
 
 
-This code finds all of the chart DIVs in the page and transforms them into the real IDD charts.
+This code finds all of the chart DIVs on the page and transforms them into the real IDD charts.
 
 That's it! You have charts on your page.
